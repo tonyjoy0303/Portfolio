@@ -242,6 +242,20 @@ export function isMongoConnected(): boolean {
   return Boolean(portfolioCollection);
 }
 
+let initPromise: Promise<void> | null = null;
+
+export async function ensureStoreInitialized(): Promise<void> {
+  if (isMongoConnected()) return;
+  if (!initPromise) {
+    initPromise = initStore().finally(() => {
+      if (!isMongoConnected()) {
+        initPromise = null;
+      }
+    });
+  }
+  await initPromise;
+}
+
 export function getStorageStatus(): StorageStatus {
   const uriConfigured = Boolean(process.env.MONGODB_URI?.trim());
   return {

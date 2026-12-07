@@ -662,10 +662,6 @@ router.post('/upload', requireAdmin, async (req: Request, res: Response) => {
     const uniqueFilename = `cover-${Date.now()}-${cleanName}.${extension}`;
     const uploadsDir = path.resolve(process.cwd(), 'public', 'uploads');
 
-    if (!fs.existsSync(uploadsDir)) {
-      fs.mkdirSync(uploadsDir, { recursive: true });
-    }
-
     const filePath = path.resolve(uploadsDir, uniqueFilename);
     if (!filePath.startsWith(uploadsDir + path.sep)) {
       return res.status(400).json({ error: 'Invalid upload file path' });
@@ -677,9 +673,8 @@ router.post('/upload', requireAdmin, async (req: Request, res: Response) => {
       return res.status(400).json({ error: 'Image exceeds maximum allowable size (10MB)' });
     }
 
-    fs.writeFileSync(filePath, buffer);
-
-    if (isMongoConnected()) {
+    const mongoConnected = isMongoConnected();
+    if (mongoConnected) {
       await saveUploadAsset({
         filename: uniqueFilename,
         mimeType: mimeType || `image/${extension === 'jpg' ? 'jpeg' : extension}`,
@@ -687,6 +682,18 @@ router.post('/upload', requireAdmin, async (req: Request, res: Response) => {
         size: buffer.length,
         createdAt: new Date().toISOString(),
       });
+    }
+
+    // Save local copy when filesystem is writable; ignore EROFS on serverless (e.g. Vercel)
+    try {
+      if (!fs.existsSync(uploadsDir)) {
+        fs.mkdirSync(uploadsDir, { recursive: true });
+      }
+      fs.writeFileSync(filePath, buffer);
+    } catch (fsErr) {
+      if (!mongoConnected) {
+        throw fsErr;
+      }
     }
 
     const publicUrl = `/api/media/${uniqueFilename}`;
