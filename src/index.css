@@ -1,0 +1,174 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  --color-surface: #f8f9fa;
+  --color-surface-dim: #d9dadb;
+  --color-surface-bright: #f8f9fa;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f3f4f5;
+  --color-surface-container: #edeeef;
+  --color-surface-container-high: #e7e8e9;
+  --color-surface-container-highest: #e1e3e4;
+  
+  --color-on-surface: #191c1d;
+  --color-on-surface-variant: #434655;
+  
+  --color-primary: #004ac6;
+  --color-primary-container: #2563eb;
+  --color-on-primary-container: #eeefff;
+  
+  --color-secondary: #505f76;
+  --color-secondary-container: #d0e1fb;
+  
+  --radius-xl: 1rem;
+  --radius-lg: 0.75rem;
+}
+
+@layer base {
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-surface text-on-surface font-sans;
+    transition: background-color 0.45s ease, color 0.45s ease;
+  }
+}
+
+/* ─── Dark Mode Overrides ─── */
+:root.dark {
+  --color-surface: #0f1117;
+  --color-surface-dim: #1a1c24;
+  --color-surface-bright: #1e2028;
+  --color-surface-container-lowest: #0a0b0f;
+  --color-surface-container-low: #151720;
+  --color-surface-container: #1a1c26;
+  --color-surface-container-high: #21232e;
+  --color-surface-container-highest: #282a36;
+
+  --color-on-surface: #e4e6ed;
+  --color-on-surface-variant: #9fa4b8;
+
+  --color-primary: #6fa0ff;
+  --color-primary-container: #3b7dff;
+  --color-on-primary-container: #e0ebff;
+
+  --color-secondary: #8896ad;
+  --color-secondary-container: #2a3549;
+}
+
+/* Dark mode overrides for elements that use hardcoded colors */
+:root.dark body {
+  color-scheme: dark;
+}
+
+:root.dark .bg-white {
+  background-color: #181a24 !important;
+}
+
+:root.dark .bg-blue-50 {
+  background-color: rgba(59, 125, 255, 0.1) !important;
+}
+
+:root.dark .bg-slate-900 {
+  background-color: #0c0d12 !important;
+}
+
+:root.dark .text-gray-900,
+:root.dark .text-slate-900 {
+  color: #e4e6ed !important;
+}
+
+:root.dark .text-gray-500 {
+  color: #7c829a !important;
+}
+
+:root.dark .text-gray-400 {
+  color: #6b7190 !important;
+}
+
+:root.dark .text-gray-600 {
+  color: #8a90a6 !important;
+}
+
+:root.dark .text-gray-700 {
+  color: #9fa4b8 !important;
+}
+
+:root.dark .border-gray-100,
+:root.dark .border-gray-50 {
+  border-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+:root.dark .border-gray-200 {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+:root.dark .border-slate-100 {
+  border-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+:root.dark .text-blue-600 {
+  color: #6fa0ff !important;
+}
+
+:root.dark .border-blue-600 {
+  border-color: #6fa0ff !important;
+}
+
+:root.dark .bg-blue-600 {
+  background-color: #3b7dff !important;
+}
+
+:root.dark nav {
+  background-color: rgba(15, 17, 23, 0.92) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+:root.dark footer {
+  background-color: #0f1117 !important;
+  border-top-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+:root.dark input,
+:root.dark textarea {
+  color: #e4e6ed !important;
+}
+
+:root.dark input::placeholder,
+:root.dark textarea::placeholder {
+  color: #555b74 !important;
+}
+
+/* ─── Utilities ─── */
+
+.hero-gradient {
+  background: radial-gradient(circle at 50% 50%, rgba(37, 99, 235, 0.03) 0%, rgba(255, 255, 255, 0) 70%);
+}
+
+:root.dark .hero-gradient {
+  background: radial-gradient(circle at 50% 50%, rgba(59, 125, 255, 0.04) 0%, transparent 70%);
+}
+
+.soft-card-shadow {
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+:root.dark .soft-card-shadow {
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.hover-card-shadow:hover {
+  box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.06);
+  transform: translateY(-2px);
+}
+
+:root.dark .hover-card-shadow:hover {
+  box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.4);
+}
